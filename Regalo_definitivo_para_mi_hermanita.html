@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09070c">
+<title>Para mi hermanita 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--bg:#09070c;--panel:#151018;--pink:#ff77ad;--pink2:#ffb4d0;--red:#ff405f;--blue:#91d9ff;--white:#fff5fa;--muted:#c8b8c3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% 10%,#381323 0,transparent 38%),radial-gradient(ellipse at 85% 75%,#10283a 0,transparent 35%),var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+#sky,.confetti-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;opacity:.6;animation:twinkle 2.8s infinite ease-in-out}
+@keyframes twinkle{50%{opacity:.12;transform:scale(.5)}}
+main{position:relative;z-index:1;width:min(760px,92vw);margin:auto;padding:28px 0 70px}
+.topline{display:flex;justify-content:space-between;align-items:center;color:#e9cbd9;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;margin:0 2px 22px}
+.pill{border:1px solid #ffffff24;border-radius:99px;padding:8px 12px;background:#ffffff08}
+.screen{display:none;animation:enter .65s cubic-bezier(.2,.8,.2,1) both}
+.screen.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.hero,.panel{background:linear-gradient(145deg,#1b111cdd,#100d16ee);border:1px solid #ffffff19;border-radius:28px;box-shadow:0 25px 90px #0008;overflow:hidden}
+.hero{text-align:center;padding:clamp(28px,7vw,60px) 24px;position:relative}
+.hero:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#ff4e8a1c;filter:blur(35px);top:-140px;left:calc(50% - 130px)}
+.eyebrow{color:var(--pink2);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+h1,h2{font-family:'Playfair Display',serif;line-height:1.12;margin:14px 0}
+h1{font-size:clamp(2.5rem,8vw,4.6rem)}
+h2{font-size:clamp(2rem,6vw,3rem)}
+p{line-height:1.8;color:#e8dce4}
+.hero p{max-width:520px;margin:18px auto 26px}
+.gradient{background:linear-gradient(90deg,#ffb4d0,#ff527e,#9bdfff);-webkit-background-clip:text;background-clip:text;color:transparent}
+button.primary{border:0;border-radius:999px;padding:14px 23px;color:#210b17;font-weight:800;background:linear-gradient(100deg,#ffb2d0,#ff5c91);box-shadow:0 8px 30px #ff4d8a38;transition:.2s}
+button.primary:hover{transform:translateY(-3px);filter:brightness(1.08)}
+button.ghost{border:1px solid #ffffff30;color:var(--white);background:#ffffff0b;border-radius:999px;padding:12px 18px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.orbit{height:150px;display:grid;place-items:center;position:relative;margin:4px auto 16px}
+.heart{font-size:76px;filter:drop-shadow(0 0 25px #ff548e88);animation:heartbeat 1.8s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}10%{transform:scale(1.12)}20%{transform:scale(1)}}
+.bubble{position:absolute;border-radius:50%;border:1px solid #b8eaff99;background:radial-gradient(circle at 30% 25%,#fff9,#8edcff33 45%,#ff8fc833);box-shadow:inset -5px -7px 12px #8bdcff18,0 0 22px #8bdcff20;animation:float 5s ease-in-out infinite}
+.b1{width:30px;height:30px;left:19%;top:22%}.b2{width:18px;height:18px;right:20%;top:12%;animation-delay:-2s}.b3{width:42px;height:42px;right:14%;bottom:5%;animation-delay:-1s}
+@keyframes float{50%{transform:translateY(-14px) translateX(5px)}}
+.panel{padding:clamp(22px,5vw,42px)}
+.center{text-align:center}
+.small{font-size:.9rem;color:var(--muted)}
+.progress{height:4px;background:#ffffff16;border-radius:9px;margin:0 0 25px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--blue));transition:width .4s}
+.gift-wrap{padding:28px 0 12px;display:grid;place-items:center;min-height:250px}
+.gift{width:160px;height:130px;position:relative;cursor:pointer;filter:drop-shadow(0 15px 22px #ff477b33);transition:.3s}
+.gift:hover{transform:translateY(-7px) rotate(-2deg)}
+.gift-box{position:absolute;bottom:0;width:160px;height:100px;background:linear-gradient(135deg,#ff669c,#d91e58);border-radius:8px 8px 14px 14px}
+.gift-box:before{content:"";position:absolute;left:65px;top:0;width:30px;height:100%;background:#ffd4e5}
+.gift-lid{position:absolute;top:25px;left:-9px;width:178px;height:27px;background:linear-gradient(90deg,#ff9cbe,#ff477f);border-radius:7px;transition:.65s;z-index:2}
+.gift-lid:before{content:"";position:absolute;left:73px;top:0;width:30px;height:27px;background:#ffe2ed}
+.bow{position:absolute;top:0;left:59px;width:42px;height:28px;border:9px solid #ffd6e6;border-radius:50% 50% 10% 50%;transform:rotate(25deg);z-index:3}
+.bow:after{content:"";position:absolute;width:42px;height:28px;border:9px solid #ffd6e6;border-radius:50% 50% 50% 10%;left:15px;top:-9px;transform:rotate(-55deg)}
+.gift.open .gift-lid{transform:translate(20px,-65px) rotate(22deg)}
+.gift.open{animation:giftpop .6s}
+@keyframes giftpop{50%{transform:scale(1.08)}}
+.letter{background:linear-gradient(135deg,#fff0f6,#f7dce9);color:#492336;border-radius:18px;padding:24px;text-align:left;line-height:1.85;box-shadow:0 10px 35px #0004;display:none;margin-top:10px}
+.letter p{color:#492336;margin:0 0 14px}
+.letter .sign{font-family:'Playfair Display',serif;font-size:1.3rem;color:#c12b62}
+.tap-hint{color:var(--pink2);font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.tile{min-height:145px;border:1px solid #ffffff20;border-radius:18px;background:linear-gradient(145deg,#ffffff0c,#ffffff04);padding:18px;text-align:left;color:var(--white);transition:.25s;position:relative;overflow:hidden}
+.tile:hover{transform:translateY(-4px);border-color:#ff8db9aa}
+.tile .front{display:grid;gap:10px;place-items:center;text-align:center;height:100%;font-size:.95rem}
+.tile .back{display:none;line-height:1.6;color:#f8dce8;font-size:.92rem}
+.tile.revealed .front{display:none}.tile.revealed .back{display:block;animation:enter .35s}
+.tile .emoji{font-size:2rem}
+.bubble-field{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:28px 0}
+.popbubble{width:76px;height:76px;border-radius:50%;border:1px solid #c8efffbb;background:radial-gradient(circle at 28% 25%,#fff,#a4e5ff88 25%,#ff9dc755 75%);box-shadow:inset -7px -9px 15px #4aa5d733,0 0 24px #9de4ff25;color:#243b52;font-size:1.5rem;transition:.2s}
+.popbubble:hover{transform:scale(1.12)}
+.popbubble.popped{transform:scale(0);opacity:0;pointer-events:none}
+.secret{min-height:50px;color:var(--blue);font-weight:600}
+.cake{font-size:100px;line-height:1.4;filter:drop-shadow(0 10px 20px #ff639155)}
+.candles{display:flex;justify-content:center;gap:24px;margin:-5px 0 12px}
+.candle{font-size:28px;cursor:pointer;transition:.2s;filter:drop-shadow(0 0 8px #ffca6b)}
+.candle.off{filter:grayscale(1);opacity:.5;transform:translateY(5px)}
+.final-heart{font-size:58px;animation:heartbeat 1.6s infinite}
+footer{text-align:center;color:#927d8b;font-size:.78rem;margin-top:24px}
+.music{position:fixed;right:14px;bottom:14px;z-index:5;border:1px solid #ffffff30;background:#17101beF;color:#ffe4ef;border-radius:99px;padding:10px 14px;font-size:.8rem}
+.confetti{position:fixed;top:-15px;width:8px;height:12px;border-radius:2px;z-index:8;pointer-events:none;animation:fall 3.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:0}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.tile{min-height:155px;padding:14px}.topline{font-size:.65rem}.music{bottom:9px;right:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="sky"></div><div class="confetti-layer" id="confetti"></div>
+<main>
+  <div class="topline"><span>Un detalle hecho con cariño</span><span class="pill">24 · 12 · 💗</span></div>
+  <div class="progress"><span id="bar"></span></div>
+
+  <section class="screen active" id="s0">
+    <div class="hero">
+      <div class="orbit"><span class="heart">💗</span><i class="bubble b1"></i><i class="bubble b2"></i><i class="bubble b3"></i></div>
+      <div class="eyebrow">Hoy hay una razón para sonreír</div>
+      <h1>¡Feliz cumple,<br><span class="gradient">hermanita!</span></h1>
+      <p>Y sí… tu cumpleaños tenía que tener algo especial. Así que preparé una pequeña sorpresa, hecha por mí y pensada con mucho cariño para ti. ✨</p>
+      <p class="small">Además, cumples en una fecha en la que todo se llena de luces. Qué buena coincidencia, ¿no?</p>
+      <button class="primary" onclick="go(1)">Tengo una sorpresa para ti <span> →</span></button>
+    </div>
+  </section>
+
+  <section class="screen" id="s1">
+    <div class="panel center">
+      <div class="eyebrow">Primero, abre tu regalo</div>
+      <h2>Esto es para ti 🎀</h2>
+      <p>No es una caja cualquiera… bueno, en realidad sí, pero tiene algo bonito guardado.</p>
+      <div class="gift-wrap"><div class="gift" id="gift" role="button" tabindex="0" aria-label="Abrir regalo" onclick="openGift()"><div class="bow"></div><div class="gift-lid"></div><div class="gift-box"></div></div></div>
+      <div class="tap-hint" id="giftHint">Tócala para abrirla ✨</div>
+      <div class="letter" id="letter">
+        <p>Hermanita,</p>
+        <p>Quería aprovechar este día para recordarte que me alegra mucho que la vida nos esté dando la oportunidad de acercarnos. Sé que no hemos compartido tantas cosas como otros hermanos, pero eso no significa que no podamos empezar a construir nuestros propios recuerdos.</p>
+        <p>No quiero que sientas que tienes que responder de alguna manera ni que esto sea una obligación. Solo quiero que sepas que aquí tienes un hermano que te aprecia, que quiere conocerte más, escucharte, reírse contigo y estar presente en los momentos que podamos compartir.</p>
+        <p>Te deseo un cumpleaños muy bonito, que la vida te regale tranquilidad, salud, motivos para sonreír y muchas cosas buenas. Que nunca te falten personas que te quieran bonito y razones para sentirte orgullosa de ti.</p>
+        <p>Disfruta mucho tu día. Te mando un abrazo enorme, de esos que cruzan cualquier distancia. 💗</p>
+        <p class="sign">Con cariño, tu hermano.</p>
+      </div>
+      <div class="actions"><button class="ghost" onclick="go(0)">← Volver</button><button class="primary" id="letterNext" style="display:none" onclick="go(2)">Seguir la sorpresa →</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s2">
+    <div class="panel center">
+      <div class="eyebrow">Unas cositas que te deseo</div>
+      <h2>Abre cada estrellita ✨</h2>
+      <p class="small">Hay seis deseos escondidos. Toca las tarjetas para descubrirlos.</p>
+      <div class="grid">
+        <button class="tile" onclick="reveal(this)"><span class="front"><span class="emoji">🌷</span>Un deseo para tu corazón</span><span class="back">Que tengas mucha paz, incluso en los días en los que todo vaya demasiado rápido.</span></button>
+        <button class="tile" onclick="reveal(this)"><span class="front"><span class="emoji">⭐</span>Uno para tus sueños</span><span class="back">Que nunca dejes de luchar por eso que te ilusiona y que encuentres caminos para lograrlo.</span></button>
+        <button class="tile" onclick="reveal(this)"><span class="front"><span class="emoji">🫶</span>Uno para tus días</span><span class="back">Que siempre tengas un motivo para reír, descansar y disfrutar las pequeñas cosas.</span></button>
+        <button class="tile" onclick="reveal(this)"><span class="front"><span class="emoji">🦋</span>Uno para tu fuerza</span><span class="back">Que recuerdes lo valiosa que eres y todo lo que eres capaz de hacer.</span></button>
+        <button class="tile" onclick="reveal(this)"><span class="front"><span class="emoji">🌈</span>Uno para tu camino</span><span class="back">Que lleguen oportunidades bonitas, personas sinceras y experiencias que te hagan crecer.</span></button>
+        <button class="tile" onclick="reveal(this)"><span class="front"><span class="emoji">💗</span>Uno de tu hermano</span><span class="back">Que podamos compartir más momentos, conocernos mejor y crear recuerdos a nuestra manera, poquito a poquito.</span></button>
+      </div>
+      <div class="actions"><button class="ghost" onclick="go(1)">← Volver</button><button class="primary" onclick="go(3)">Tengo otra misión →</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s3">
+    <div class="panel center">
+      <div class="eyebrow">Una mini misión especial</div>
+      <h2>¡Poder de burbujas! 🫧</h2>
+      <p>Como toda heroína necesita un superpoder, hoy puedes elegir el tuyo. Toca una burbuja y descubre qué poder te llevas.</p>
+      <div class="bubble-field">
+        <button class="popbubble" onclick="choosePower(this,'💙 Poder de la alegría: encontrar luz hasta en los días más grises.')">💙</button>
+        <button class="popbubble" onclick="choosePower(this,'💗 Poder del cariño: hacer sentir especiales a las personas que quieres.')">💗</button>
+        <button class="popbubble" onclick="choosePower(this,'❤️ Poder de la valentía: seguir adelante sin dejar de ser tú.')">❤️</button>
+      </div>
+      <div class="secret" id="powerText">Elige una burbuja para revelar tu poder.</div>
+      <p class="small">Pista: cualquiera de los tres te queda muy bien. 😉</p>
+      <div class="actions"><button class="ghost" onclick="go(2)">← Volver</button><button class="primary" onclick="go(4)">Vamos por el pastel →</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s4">
+    <div class="panel center">
+      <div class="eyebrow">No podía faltar esto</div>
+      <h2>¡Pide un deseo! 🎂</h2>
+      <p>Este pastel es virtual, pero el deseo que pidas puede ser muy real. Toca cada velita para apagarla.</p>
+      <div class="cake">🎂</div>
+      <div class="candles"><span class="candle" onclick="blow(this)">🕯️</span><span class="candle" onclick="blow(this)">🕯️</span><span class="candle" onclick="blow(this)">🕯️</span></div>
+      <div class="secret" id="cakeText">Te faltan 3 velitas. ¡Tú puedes!</div>
+      <div class="actions"><button class="ghost" onclick="go(3)">← Volver</button><button class="primary" id="finishBtn" onclick="go(5)" disabled style="opacity:.45">Ver el final 💗</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s5">
+    <div class="hero">
+      <div class="final-heart">💗</div>
+      <div class="eyebrow">Y una última cosita…</div>
+      <h2>Feliz vida,<br><span class="gradient">hermanita.</span></h2>
+      <p>Ojalá este sea uno de muchos cumpleaños en los que podamos saludarnos, molestarnos un poquito, reírnos y compartir más de nuestras vidas.</p>
+      <p>No importa que empecemos desde aquí. Lo bonito también se construye con tiempo, con detalles y con ganas de estar.</p>
+      <p>Que tengas una Navidad hermosa y un año lleno de cosas buenas. Nunca olvides que tienes un hermano que te desea lo mejor. 🫶</p>
+      <div class="actions"><button class="primary" onclick="celebrate();this.textContent='¡Un abrazo gigante para ti! 💗'">Enviar abrazo virtual 🫂</button><button class="ghost" onclick="go(0)">Volver a empezar ↺</button></div>
+      <p class="small" style="margin-top:24px">Hecho con cariño, especialmente para ti.</p>
+    </div>
+  </section>
+  <footer>Una pequeña sorpresa de tu hermano · 24 de diciembre 💗</footer>
+</main>
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ Activar musiquita</button>
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<65;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';s.style.opacity=.15+Math.random()*.65;sky.appendChild(s)}
+let current=0;
+function go(n){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');current=n;document.getElementById('bar').style.width=(n/5*100)+'%';window.scrollTo({top:0,behavior:'smooth'});if(n===5)celebrate()}
+function openGift(){let g=document.getElementById('gift');if(g.classList.contains('open'))return;g.classList.add('open');document.getElementById('giftHint').textContent='¡Sorpresa! 💗';document.getElementById('letter').style.display='block';document.getElementById('letterNext').style.display='inline-block';confetti(45)}
+document.getElementById('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+function reveal(el){if(!el.classList.contains('revealed')){el.classList.add('revealed');confetti(8)}}
+function choosePower(el,msg){document.querySelectorAll('.popbubble').forEach(b=>b.classList.remove('popped'));el.classList.add('popped');document.getElementById('powerText').textContent=msg;confetti(14)}
+let candles=0;
+function blow(el){if(el.classList.contains('off'))return;el.classList.add('off');candles++;document.getElementById('cakeText').textContent=candles===3?'¡Deseo concedido! ✨💗':'¡Eso! Te faltan '+(3-candles)+' velita(s).';if(candles===3){document.getElementById('finishBtn').disabled=false;document.getElementById('finishBtn').style.opacity='1';confetti(55)}}
+function confetti(n=35){const layer=document.getElementById('confetti');const colors=['#ff78ad','#ff405f','#a9e4ff','#ffe3a6','#ffffff'];for(let i=0;i<n;i++){let c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=colors[Math.floor(Math.random()*colors.length)];c.style.animationDuration=(2+Math.random()*2)+'s';c.style.animationDelay=Math.random()*.35+'s';c.style.transform='rotate('+Math.random()*360+'deg)';layer.appendChild(c);setTimeout(()=>c.remove(),4500)}}
+function celebrate(){confetti(65)}
+// Melodía original sencilla con Web Audio; solo comienza después de tocar el botón.
+let audioCtx=null,oscillators=[],musicOn=false,loopTimer=null;
+function toggleMusic(){if(musicOn){stopMusic();return}try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();musicOn=true;document.getElementById('musicBtn').textContent='♫ Pausar musiquita';playTune()}catch(e){document.getElementById('musicBtn').textContent='Audio no disponible'}}
+function playTune(){if(!musicOn)return;const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];let start=audioCtx.currentTime+.05;notes.forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,start+i*.27);g.gain.exponentialRampToValueAtTime(.055,start+i*.27+.025);g.gain.exponentialRampToValueAtTime(.0001,start+i*.27+.23);o.connect(g);g.connect(audioCtx.destination);o.start(start+i*.27);o.stop(start+i*.27+.25);oscillators.push(o)});loopTimer=setTimeout(()=>{oscillators=[];playTune()},notes.length*270+150)}
+function stopMusic(){musicOn=false;clearTimeout(loopTimer);oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];document.getElementById('musicBtn').textContent='♫ Activar musiquita'}
+</script>
+</body>
+</html>
